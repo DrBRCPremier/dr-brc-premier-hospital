@@ -1,24 +1,53 @@
 (() => {
   const toggle = document.querySelector('[data-menu-toggle]');
   const nav = document.querySelector('[data-primary-nav]');
-  if (!toggle || !nav) return;
 
   const closeMenu = () => {
+    if (!toggle || !nav) return;
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
   };
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav.classList.toggle('is-open', open);
-  });
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-  document.addEventListener('click', (event) => {
-    if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-  });
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.classList.toggle('is-open', open);
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+  }
+
+  const widget = document.querySelector('[data-whatsapp-widget]');
+  const widgetToggle = document.querySelector('[data-whatsapp-toggle]');
+  const widgetPanel = document.querySelector('[data-whatsapp-panel]');
+  const widgetClose = document.querySelector('[data-whatsapp-close]');
+  const setWidgetOpen = (open) => {
+    if (!widgetToggle || !widgetPanel) return;
+    widgetPanel.hidden = !open;
+    widgetToggle.setAttribute('aria-expanded', String(open));
+  };
+
+  if (widget && widgetToggle && widgetPanel) {
+    widgetToggle.addEventListener('click', () => {
+      setWidgetOpen(widgetToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    widgetClose?.addEventListener('click', () => setWidgetOpen(false));
+    document.addEventListener('click', (event) => {
+      if (!widget.contains(event.target)) setWidgetOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setWidgetOpen(false);
+    });
+  }
+
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
 })();
