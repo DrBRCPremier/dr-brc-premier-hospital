@@ -37,5 +37,8 @@ Article text is entered as paragraphs separated by a blank line. Start section h
 - Confirm the GitHub Pages publishing branch and test the blog editor with a restricted token.
 
 The [content inventory](docs/content-inventory.csv) records existing and expanded pages with verification notes. Search positions and traffic outcomes depend on search engines and cannot be guaranteed.
+<<<<<<< HEAD
 
 Existing legacy URLs are recorded in [legacy-url-migration.csv](docs/legacy-url-migration.csv). Routes with a direct equivalent now redirect immediately to the current page; unique legacy therapy, disease and article pages remain available and are retained in the sitemap.
+=======
+>>>>>>> 44ce60ba578f477f78e6065875b0a6be9109e78d

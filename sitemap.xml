@@ -37,6 +37,7 @@
   <url><loc>https://drbrcpremier.com/services/opd/</loc></url>
   <url><loc>https://drbrcpremier.com/services/ipd/</loc></url>
   <url><loc>https://drbrcpremier.com/services/day-care/</loc></url>
+<<<<<<< HEAD
   <url><loc>https://drbrcpremier.com/therapies/abhyanga.html</loc></url>
   <url><loc>https://drbrcpremier.com/therapies/swedana-nadi-swedana.html</loc></url>
   <url><loc>https://drbrcpremier.com/therapies/basti.html</loc></url>
@@ -74,4 +75,6 @@
   <url><loc>https://drbrcpremier.com/blog/understanding-ayurveda.html</loc></url>
   <url><loc>https://drbrcpremier.com/blog/mindful-daily-routines.html</loc></url>
   <url><loc>https://drbrcpremier.com/blog/wellness-consultation-questions.html</loc></url>
+=======
+>>>>>>> 44ce60ba578f477f78e6065875b0a6be9109e78d
 </urlset>
