@@ -1,6 +1,0 @@
-IMAGE AND CONTENT NOTES
-
-The duplicated 'Our services, therapies and areas of care' directory at the bottom of the homepage has been removed. The main Hospital Services, Therapies and Diseases sections remain.
-Therapies and diseases are organised into compact accordions, with search expanding matching groups. Four featured conditions remain visible; the remaining conditions are grouped below. All landing-page links remain in the HTML.
-Photo-style therapy and healthcare visuals have been added to the homepage cards and their corresponding landing pages. Most newly supplied visuals are AI-generated editorial illustrations, not photographs of Dr BRC Premier Hospital or actual patients. They must not be presented as documentary proof of treatments. Replace them with hospital-approved real photographs when available.
-Clinical content should be reviewed by the hospital's qualified clinical team before publication. No image or SEO change guarantees a Google ranking improvement.
