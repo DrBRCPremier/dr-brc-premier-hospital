@@ -48,6 +48,15 @@
     });
   }
 
+  document.querySelectorAll('.slider-wrap').forEach((slider) => {
+    const track = slider.querySelector('[data-slider]');
+    const previous = slider.querySelector('[data-slide="prev"]');
+    const next = slider.querySelector('[data-slide="next"]');
+    if (!track || !previous || !next) return;
+    previous.addEventListener('click', () => track.scrollBy({ left: -Math.max(220, track.clientWidth * 0.72), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: Math.max(220, track.clientWidth * 0.72), behavior: 'smooth' }));
+  });
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

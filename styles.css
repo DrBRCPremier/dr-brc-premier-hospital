@@ -367,3 +367,48 @@ h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.16rem; font-weight: 720; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Refined Ayurveda inspired visual system */
+:root { --navy:#263b2c; --navy-deep:#1e3024; --blue:#49664b; --teal:#6c8050; --red:#9d523c; --red-dark:#814331; --whatsapp:#32835f; --ink:#27352a; --body:#59635a; --muted:#7b8379; --pale:#f4f3ec; --pale-blue:#ebeadd; --line:#e1dfd3; --sans: Georgia,"Times New Roman",serif; }
+body { font-family: "Avenir Next",Avenir,"Segoe UI",sans-serif; background:#fbfaf6; }
+h1,h2,h3,.brand__name,.home-hero__caption strong { font-family: Georgia,"Times New Roman",serif; font-weight:500; letter-spacing:-.035em; }
+.wrap { --wrap:1320px; }
+.topline { background:var(--navy-deep); }
+.site-header { box-shadow:0 5px 24px rgba(39,53,42,.045); }
+.brand__mark { border-radius:50%; background:#f4f3ec; }
+.brand__mark img { border-radius:50%; }
+.nav .nav__cta,.nav .nav__wa,.btn { border-radius:999px; }
+.menu-toggle { border-radius:14px; }
+.home-hero { padding:clamp(28px,4vw,54px) 0 30px; background:radial-gradient(ellipse at 82% 30%,#eff1e6 0,transparent 47%),#fbfaf6; }
+.home-hero__grid { grid-template-columns:minmax(0,1fr) minmax(360px,.92fr); gap:clamp(38px,6vw,90px); }
+.home-hero__badge { border-left:0; border-radius:999px; padding:8px 13px; background:#eeefe5; color:#596d40; letter-spacing:.065em; }
+.home-hero__badge::before { width:7px; height:7px; border-radius:50%; background:#83945d; content:""; }
+.home-hero h1 { max-width:680px; font-size:clamp(2.6rem,4.7vw,4.5rem); line-height:1.07; }
+.home-hero h1 span { color:var(--teal); }
+.home-hero__lead { max-width:540px; }
+.home-hero__portrait { min-height:420px; border:0; border-radius:28px; background:#e9ebdf; box-shadow:0 20px 55px rgba(44,57,39,.12); }
+.hospital-tour { display:block; width:100%; height:420px; object-fit:cover; }
+.home-hero__caption { right:14px; bottom:14px; left:14px; border:1px solid rgba(255,255,255,.58); border-radius:18px; padding:14px 17px; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); }
+.home-hero__caption-mark { color:#697c4c; font-size:.78rem; }
+.home-concerns { margin-top:25px; border:1px solid var(--line); border-radius:22px; padding:16px; background:rgba(255,255,255,.78); }
+.slider-wrap { display:grid; grid-template-columns:36px minmax(0,1fr) 36px; gap:8px; align-items:center; }
+.condition-tags[data-slider] { display:flex; flex-wrap:nowrap; gap:9px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:3px 1px 6px; }
+.condition-tags[data-slider]::-webkit-scrollbar { display:none; }
+.condition-tag { min-height:39px; flex:0 0 auto; border:1px solid #e0e2d5; border-radius:999px; padding:8px 14px; background:#fbfaf6; scroll-snap-align:start; font-size:.78rem; }
+.slider-arrow { display:grid; width:34px; height:34px; place-items:center; border:1px solid var(--line); border-radius:50%; background:white; color:var(--navy); font-size:1.3rem; cursor:pointer; }
+.trust-ribbon { background:#f5f4ed; }
+.trust-ribbon__icon { border-radius:50%; border-color:#d9ddcb; color:var(--teal); }
+.section--green { background:#344a38; }
+.condition-card,.article-card,.therapy-card,.detail-aside,.visit-info,.location-card,.note-box,.whatsapp-panel { border-radius:18px; }
+.condition-grid { gap:12px; }
+.condition-card { min-height:76px; padding:15px; }
+.article-card { border-color:#e5e2d8; border-radius:22px; padding:24px; box-shadow:0 8px 26px rgba(36,49,36,.045); }
+.therapy-reserve__photo,.profile-photo,.visit-map { overflow:hidden; border-radius:24px; }
+.therapy-reserve__copy { border:1px solid var(--line); border-left:0; border-radius:24px; }
+.profile-photo { background:#f3f0e7; }
+.profile-byline { color:#677b4e; }
+.whatsapp-launcher { border-radius:999px; }
+.whatsapp-panel { padding:20px; }
+.mobile-contact .btn { border-radius:999px; }
+@media(max-width:960px) { .home-hero__grid { grid-template-columns:1fr 1fr; gap:24px; } .hospital-tour { height:340px; } }
+@media(max-width:680px) { .home-hero__grid { grid-template-columns:1fr; } .home-hero__portrait { min-height:245px; height:245px; border-radius:22px; } .hospital-tour { height:245px; min-height:245px; } .home-concerns { margin-top:17px; padding:13px 10px; } .condition-tag { min-height:36px; } .slider-wrap { grid-template-columns:30px minmax(0,1fr) 30px; gap:5px; } .slider-arrow { width:29px; height:29px; } }
