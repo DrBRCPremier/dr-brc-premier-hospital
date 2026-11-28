@@ -6,9 +6,8 @@ A responsive static website for Dr. BRC Premier Hospital in Gurugram. It uses HT
 
 1. Extract the ZIP.
 2. Upload the extracted **contents** to the root of the GitHub repository connected to `drbrcpremier.com`, replacing the previous website files.
-3. Keep `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, all site folders, and the `CNAME` file at the repository root.
-4. **Do not delete or omit `CNAME`.** Its filename must be uppercase and its only contents must be `drbrcpremier.com`. It must sit beside `index.html`, not inside a subfolder. Include it in every ZIP you upload to replace the repository contents.
-5. In GitHub repository Settings → Pages, keep the publishing source on `main` and `/ (root)` (if using branch publishing) and keep the Custom domain field set to `drbrcpremier.com`.
+3. Keep `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and the site folders at the repository root.
+4. Keep GitHub Pages set to publish from the branch and root folder used by the current site.
 
 ## Contact features
 

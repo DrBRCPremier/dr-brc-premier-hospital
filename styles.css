@@ -433,3 +433,129 @@ h1,h2,h3,.brand__name,.home-hero__caption strong { font-family: Georgia,"Times N
   .card-grid { grid-template-columns:1fr; gap:12px; }
   .therapy-cards .article-card { min-height:0; }
 }
+@media(max-width:680px) {
+ .premium-hero__media { width:min(100%,360px); aspect-ratio:9/16; margin-inline:auto; }
+ .premium-hero__media .hospital-tour { width:100%; height:100%; aspect-ratio:9/16; object-fit:contain; }
+}
+
+/* New homepage direction: editorial hospital identity and clear service discovery */
+body { background:#f8f7f0; color:#27382c; }
+.topline { background:#253a2b; }
+.site-header { border:0; background:#fbfaf6; box-shadow:0 1px 0 #e7e4d8; }
+.header__inner { min-height:86px; }
+.brand__mark,.brand__mark img { border-radius:50%; }
+.brand__sub { color:#777d70; }
+.nav a { color:#39473b; }
+.nav a[aria-current="page"],.nav a:hover { color:#8a663d; }
+.nav .nav__cta,.btn { background:#895e39; border-color:#895e39; color:#fff; border-radius:999px; }
+.nav .nav__cta:hover,.btn:hover { background:#6f4a2e; border-color:#6f4a2e; }
+.nav .nav__wa,.btn--green { background:#536c50; border-color:#536c50; }
+.nav .nav__wa:hover,.btn--green:hover { background:#40573f; border-color:#40573f; }
+.premium-hero { padding:clamp(42px,7vw,92px) 0 54px; background:#f8f7f0; }
+.premium-hero__grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(36px,6vw,86px); align-items:center; }
+.premium-hero__copy .eyebrow { display:flex; align-items:center; gap:10px; color:#697b54; letter-spacing:.08em; }
+.premium-hero__copy .eyebrow img { width:26px; height:26px; border-radius:50%; }
+.premium-hero h1 { max-width:610px; margin:14px 0 18px; color:#263b2c; font:500 clamp(2.7rem,5.1vw,5.3rem)/1.02 Georgia,"Times New Roman",serif; letter-spacing:-.055em; }
+.premium-hero h1 em { color:#78855b; font-weight:400; }
+.premium-hero .lead { max-width:535px; color:#5c665b; font-size:1.07rem; }
+.premium-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.hero-facts { display:flex; flex-wrap:wrap; gap:10px 23px; margin-top:22px; color:#777d70; font-size:.8rem; }
+.hero-facts span+span::before { content:"•"; margin-right:10px; color:#a47e53; }
+.premium-hero__media { overflow:hidden; border-radius:28px; background:#171a17; box-shadow:0 24px 70px rgba(37,53,38,.16); }
+.hospital-tour { display:block; width:100%; height:auto; min-height:0; aspect-ratio:16/9; object-fit:contain; background:#171a17; }
+.quick-contact { background:#eaece1; }
+.quick-contact__inner { min-height:57px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px 24px; color:#53604e; font-size:.82rem; }
+.quick-contact a { text-decoration:none; color:#4d6845; font-weight:700; }
+.premium-section { padding:clamp(56px,7.2vw,94px) 0; background:#fbfaf6; }
+.premium-section--therapies { background:#293d30; color:#f8f7f0; }
+.premium-section--therapies h2,.premium-section--therapies h3 { color:#fffdf7; }
+.premium-section--therapies .eyebrow { color:#c8ceaa; }
+.premium-heading { display:flex; align-items:end; justify-content:space-between; gap:38px; margin-bottom:30px; }
+.premium-heading .eyebrow { margin-bottom:13px; }
+.premium-heading h2 { color:#293b2e; font:500 clamp(2rem,3.5vw,3.35rem)/1.08 Georgia,"Times New Roman",serif; letter-spacing:-.045em; }
+.premium-section--therapies .premium-heading h2 { color:#fffdf7; }
+.premium-heading>p { max-width:430px; margin:0 0 3px; color:#697166; line-height:1.7; }
+.premium-section--therapies .premium-heading>p { color:#d3d8ca; }
+.carousel-controls { display:flex; justify-content:flex-end; gap:8px; margin:-12px 0 13px; }
+.slider-arrow { width:40px; height:40px; border-color:#dfddcf; background:#fffefa; color:#354834; font-size:1rem; }
+.premium-track { display:flex; gap:14px; overflow-x:auto; padding:5px 2px 15px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#9aa382 transparent; }
+.topic-card { display:flex; flex:0 0 clamp(245px,27vw,325px); min-height:225px; flex-direction:column; border:1px solid #e7e4d8; border-radius:19px; padding:22px; background:#fffefa; color:#2d3d30; text-decoration:none; scroll-snap-align:start; transition:transform .2s,box-shadow .2s; }
+.topic-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(39,53,42,.09); }
+.topic-card>span,.therapy-list a>span { color:#87936c; font-size:.72rem; letter-spacing:.09em; }
+.topic-card h3 { margin:17px 0 7px; font:500 1.35rem Georgia,serif; }
+.topic-card p { margin:0 0 16px; color:#70766b; font-size:.87rem; line-height:1.55; }
+.topic-card>b { margin-top:auto; color:#6f7f53; font-size:.78rem; }
+.therapy-showcase { display:grid; grid-template-columns:.72fr 1.28fr; gap:48px; align-items:start; }
+.therapy-showcase__intro { position:sticky; top:118px; max-width:310px; }
+.therapy-showcase__intro img { width:54px; height:54px; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:#f8f7f0; }
+.therapy-showcase__intro p { margin:19px 0; color:#d6dbce; line-height:1.7; }
+.therapy-showcase__intro .text-link { color:#e0c28d; }
+.therapy-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.therapy-list a { display:grid; grid-template-columns:32px 1fr 18px; min-height:59px; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.17); border-radius:14px; padding:11px 13px; color:#fbfaf6; text-decoration:none; transition:background .18s,border-color .18s; }
+.therapy-list a:hover { border-color:#b3b98b; background:rgba(255,255,255,.08); }
+.therapy-list a>span { color:#c7cea9; }
+.therapy-list a strong { font-size:.88rem; font-weight:600; }
+.therapy-list a>b { color:#d7bd8c; font-weight:400; }
+.therapy-note { margin:20px 0 0; color:#d3d8ca; font-size:.78rem; }
+.premium-section--people { background:#efeee5; }
+.people-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.person-card { display:grid; grid-template-columns:.8fr 1.2fr; min-height:290px; overflow:hidden; border:1px solid #e1dfd3; border-radius:22px; background:#fbfaf6; text-decoration:none; }
+.person-card img { width:100%; height:100%; min-height:290px; object-fit:cover; object-position:top center; background:#dedfd1; }
+.person-card>div { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(18px,3vw,34px); }
+.person-card span,.journal-grid span { color:#788456; font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.person-card h3 { margin:12px 0 23px; font:500 clamp(1.2rem,2.4vw,1.7rem)/1.2 Georgia,serif; }
+.person-card b { color:#806342; font-size:.79rem; }
+.premium-section--visit { background:#f8f7f0; }
+.visit-premium { display:grid; grid-template-columns:.85fr 1.15fr; gap:48px; align-items:center; }
+.visit-premium h2 { margin-bottom:20px; font:500 clamp(2rem,3.7vw,3.3rem)/1.08 Georgia,serif; }
+.visit-premium>div:first-child>p:not(.eyebrow) { color:#646e62; line-height:1.8; }
+.visit-premium .text-link { display:inline-block; margin-top:16px; }
+.visit-map { min-height:350px; border:0; border-radius:22px; }
+.visit-map iframe { min-height:350px; }
+.journal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.journal-grid>a { display:flex; min-height:195px; flex-direction:column; align-items:flex-start; border:1px solid #e5e2d8; border-radius:18px; padding:22px; background:#fffefa; text-decoration:none; }
+.journal-grid h3 { margin:16px 0; font:500 1.35rem/1.2 Georgia,serif; }
+.journal-grid b { margin-top:auto; color:#806342; font-size:.8rem; }
+.social-strip { padding:17px 0; background:#253a2b; color:#f8f7f0; }
+.social-strip .wrap { display:flex; justify-content:space-between; gap:18px; }
+.social-strip a { color:#e4d1a9; text-decoration:none; }
+.footer { background:#1e3024; }
+@media(max-width:960px) { .premium-hero__grid { grid-template-columns:1fr 1fr; gap:26px; } .therapy-showcase { grid-template-columns:1fr; gap:24px; } .therapy-showcase__intro { position:static; max-width:500px; } .person-card { grid-template-columns:.7fr 1.3fr; } }
+@media(max-width:680px) {
+ .header__inner { min-height:67px; }
+ .premium-hero { padding:30px 0 28px; }
+ .premium-hero__grid { grid-template-columns:1fr; gap:22px; }
+ .premium-hero h1 { margin:10px 0 14px; font-size:clamp(2.4rem,10vw,3.35rem); }
+ .premium-hero .lead { margin:0; font-size:.96rem; }
+ .premium-hero__media { border-radius:18px; }
+ .hospital-tour { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+ .quick-contact__inner { padding-block:12px; justify-content:flex-start; font-size:.75rem; }
+ .quick-contact__inner>span { flex-basis:100%; }
+ .premium-section { padding:46px 0; }
+ .premium-heading { display:block; margin-bottom:20px; }
+ .premium-heading h2 { font-size:2.1rem; }
+ .premium-heading>p { margin-top:13px; font-size:.88rem; }
+ .carousel-controls { margin-top:0; }
+ .topic-card { flex-basis:82vw; min-height:205px; }
+ .therapy-list { grid-template-columns:1fr; gap:8px; }
+ .therapy-list a { min-height:53px; }
+ .therapy-showcase { gap:15px; }
+ .people-grid { grid-template-columns:1fr; gap:12px; }
+ .person-card { min-height:220px; grid-template-columns:.72fr 1.28fr; border-radius:17px; }
+ .person-card img { min-height:220px; }
+ .person-card h3 { margin:9px 0 14px; font-size:1.22rem; }
+ .person-card>div { padding:16px; }
+ .visit-premium { grid-template-columns:1fr; gap:20px; }
+ .visit-map,.visit-map iframe { min-height:260px; }
+ .journal-grid { grid-template-columns:1fr; gap:10px; }
+ .journal-grid>a { min-height:150px; }
+ .social-strip .wrap { flex-wrap:wrap; font-size:.8rem; }
+ .social-strip .wrap>span { flex-basis:100%; }
+}
+
+/* Use the real hospital exterior as the first impression. */
+.hospital-front-image { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; object-position:center; }
+@media(max-width:680px) {
+ .premium-hero__media { width:100%; height:auto; aspect-ratio:3/2; margin-inline:0; }
+ .premium-hero__media .hospital-front-image { width:100%; height:100%; aspect-ratio:3/2; object-fit:cover; }
+}
