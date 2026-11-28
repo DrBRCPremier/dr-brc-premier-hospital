@@ -1,0 +1,56 @@
+old_path,new_destination,action
+/services/ipd.html,/services/ipd/,immediate HTML redirect and canonical
+/services/opd.html,/services/opd/,immediate HTML redirect and canonical
+/services/daycare.html,/services/day-care/,immediate HTML redirect and canonical
+/therapies/panchakarma.html,/therapies/panchakarma/,immediate HTML redirect and canonical
+/therapies/naturopathy.html,/therapies/naturopathy/,immediate HTML redirect and canonical
+/therapies/hot-water-immersion.html,/therapies/hot-water-immersion/,immediate HTML redirect and canonical
+/therapies/cupping-therapy.html,/therapies/cupping-therapy/,immediate HTML redirect and canonical
+/therapies/yoga.html,/therapies/yoga/,immediate HTML redirect and canonical
+/diseases/diabetes.html,/conditions/diabetes/,immediate HTML redirect and canonical
+/diseases/heart-disease.html,/conditions/heart-health/,immediate HTML redirect and canonical
+/diseases/hypertension.html,/conditions/high-blood-pressure/,immediate HTML redirect and canonical
+/diseases/liver-disease.html,/conditions/liver-health/,immediate HTML redirect and canonical
+/diseases/chronic-liver-disease.html,/conditions/liver-health/,immediate HTML redirect and canonical
+/diseases/kidney-disease.html,/conditions/kidney-health/,immediate HTML redirect and canonical
+/diseases/chronic-kidney-disease.html,/conditions/kidney-health/,immediate HTML redirect and canonical
+/diseases/pain-management.html,/conditions/pain-and-mobility/,immediate HTML redirect and canonical
+/diseases/thyroid-conditions.html,/diseases/thyroid-disorders.html,immediate HTML redirect and canonical
+/,preserved,existing page retained
+/therapies/abhyanga.html,preserved,existing page retained
+/therapies/swedana-nadi-swedana.html,preserved,existing page retained
+/therapies/basti.html,preserved,existing page retained
+/therapies/janu-basti.html,preserved,existing page retained
+/therapies/nabhi-basti.html,preserved,existing page retained
+/therapies/kati-basti.html,preserved,existing page retained
+/therapies/hridaya-basti.html,preserved,existing page retained
+/therapies/nasya.html,preserved,existing page retained
+/therapies/leech-therapy.html,preserved,existing page retained
+/therapies/potali.html,preserved,existing page retained
+/therapies/udwartan.html,preserved,existing page retained
+/therapies/akshitarpan.html,preserved,existing page retained
+/therapies/ark-swedana.html,preserved,existing page retained
+/therapies/lepan.html,preserved,existing page retained
+/therapies/takradhara.html,preserved,existing page retained
+/therapies/kashayadhara-pinda.html,preserved,existing page retained
+/therapies/shashtishali-pinda-swedana.html,preserved,existing page retained
+/therapies/lower-leg-hot-water-immersion.html,preserved,existing page retained
+/therapies/neem-kerala-therapy.html,preserved,existing page retained
+/therapies/zero-volt-therapy.html,preserved,existing page retained
+/therapies/castor-oil-wrap.html,preserved,existing page retained
+/therapies/mud-therapy.html,preserved,existing page retained
+/therapies/hdt-head-down-tilt.html,preserved,existing page retained
+/therapies/acupressure.html,preserved,existing page retained
+/therapies/dip-diet.html,preserved,existing page retained
+/therapies/vamana.html,preserved,existing page retained
+/therapies/raktmokshana.html,preserved,existing page retained
+/diseases/lung-disease.html,preserved,existing page retained
+/diseases/skin-disease.html,preserved,existing page retained
+/diseases/weight-management.html,preserved,existing page retained
+/diseases/thyroid-disorders.html,preserved,existing page retained
+/diseases/cancer.html,preserved,existing page retained
+/diseases/autism-adhd.html,preserved,existing page retained
+/diseases/infertility.html,preserved,existing page retained
+/blog/understanding-ayurveda.html,preserved,existing page retained
+/blog/mindful-daily-routines.html,preserved,existing page retained
+/blog/wellness-consultation-questions.html,preserved,existing page retained
