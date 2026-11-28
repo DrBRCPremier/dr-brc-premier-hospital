@@ -9,8 +9,35 @@
 .patient-hindi{margin:6px 0 0;color:#51685e;font-family:'Noto Sans Devanagari',sans-serif;font-size:.86rem;line-height:1.8}.appointment-strip{padding:28px 0;background:#173e36;color:#fff}.appointment-strip>.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}.appointment-strip h2{margin:4px 0;color:#fff;font-size:1.6rem}.appointment-strip p{margin:6px 0;color:#e0e9e2}.button--light{background:#fff;color:#173e36}.faq-list{display:grid;gap:8px;margin:16px 0}.faq-list details{border:1px solid #dce5df;border-radius:9px;padding:13px 15px;background:#fff}.faq-list summary{color:#173e36;font-weight:750;cursor:pointer}.faq-list details p{margin:10px 0 0;font-size:.86rem}.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:38px;align-items:start}.contact-grid form{display:grid;gap:8px;margin-top:18px}.contact-grid label{color:#173e36;font-size:.82rem;font-weight:700}.contact-grid input:not([type=checkbox]),.contact-grid select,.contact-grid textarea{width:100%;min-height:44px;border:1px solid #cad8cf;border-radius:8px;padding:10px 12px;background:#fff;color:#142522;font:inherit}.contact-grid textarea{resize:vertical}.contact-grid .consent-line{display:flex;align-items:flex-start;gap:9px;margin:7px 0;font-weight:500;line-height:1.6}.contact-grid .consent-line input{margin-top:4px}.privacy-note,.form-status{color:#52615b;font-size:.78rem;line-height:1.65}.form-status{min-height:1em}.contact-grid .info-card .button{margin-bottom:8px}.contact-grid .facility-map{margin-top:16px}@media(max-width:680px){.appointment-strip>.wrap{align-items:flex-start;flex-direction:column}.contact-grid{grid-template-columns:1fr;gap:20px}}
 
 .button:focus-visible,.nav a:focus-visible,.footer a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b88634;outline-offset:3px}.button:active,.blog-filters button:active,.carousel-button:active{transform:translateY(1px)}button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}.contact-grid form button{justify-self:start}
-<<<<<<< HEAD
 
-.section--legacy-index{padding-top:22px}.section--legacy-index h2{margin:0 0 10px;color:var(--pine);font-size:clamp(1.6rem,3vw,2.25rem)}.legacy-index-intro{max-width:760px;color:var(--muted)}.legacy-index-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px;margin-top:20px}.legacy-index-links a{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--pine);text-decoration:none;font-size:.88rem;font-weight:700}.legacy-index-links a:hover{background:#edf4ea}
-=======
->>>>>>> 44ce60ba578f477f78e6065875b0a6be9109e78d
+/* Editorial care-first redesign */
+:root{--pine:#512c35;--pine-deep:#382027;--leaf:#9a5b46;--leaf-light:#f3e9e5;--gold:#cc9258;--ink:#211b1c;--body:#5f5655;--muted:#817675;--paper:#fffdf9;--soft:#f8f2ec;--soft-green:#f3e9e5;--line:#e6d9d1;--wrap:1280px}
+body{background:var(--paper)}
+.announcement{background:#382027}
+.header{background:rgba(255,253,249,.97);border-bottom-color:#e8ddd5}
+.brand__logo{border-radius:50%;border-color:#e6d9d1}
+.nav .nav-call{border-radius:2px}.nav .nav-wa{border-radius:2px;background:#9a5b46}
+.hero-clinic{background:#f3e9e5;color:var(--ink)}
+.hero-clinic__grid{grid-template-columns:.92fr 1.08fr;gap:clamp(38px,6vw,92px);padding:clamp(54px,7vw,96px) 0 52px}
+.hero-clinic__copy .eyebrow{color:#9a5b46}
+.hero-clinic h1{color:#382027;font-size:clamp(2.8rem,5.5vw,5.5rem);letter-spacing:-.075em}
+.hero-clinic h1 em{color:#9a5b46}
+.hero-clinic__lead{color:#5f5655;font-size:1.04rem}
+.hero-clinic__copy .button{border:0;border-radius:2px;background:#9a5b46;color:#fff}
+.hero-clinic__copy .button--pine{border:1px solid #9a5b46;background:transparent;color:#512c35}
+.hero-clinic__open,.hero-clinic__open strong{color:#512c35}
+.hero-clinic__tour{border:0;border-radius:2px;background:#382027;box-shadow:0 24px 56px rgba(56,32,39,.17)}
+.hero-clinic__tour video{background:#211b1c}
+.service-ribbon{border-color:#dfcec5;color:#512c35}
+.service-ribbon span,.service-ribbon a{border-color:#dfcec5}
+.section--topics{background:#fffdf9}
+.section--topics .section__heading h2{max-width:630px}
+.topic{border-radius:3px;border-color:#e6d9d1;background:#fffdf9}
+.topic:hover{border-color:#9a5b46;box-shadow:0 14px 38px rgba(81,44,53,.09)}
+.topic__number{color:#9a5b46}
+.topic b,.section-link{color:#9a5b46}
+.button,.button--light,.button--pine{border-radius:2px}
+.journal-card,.person,.facility-info,.facility-photo,.appointment-strip{border-radius:3px}
+.appointment-strip{background:#512c35}
+.footer{background:#382027}
+@media(max-width:680px){.hero-clinic__grid{grid-template-columns:1fr;padding:34px 0 27px}.hero-clinic h1{font-size:clamp(2.5rem,10vw,3.6rem)}}

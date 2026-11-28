@@ -9,6 +9,7 @@
   const githubApi = 'https://api.github.com';
   let slugEdited = false;
   let tokenInMemory = '';
+  const draftBank = document.querySelector('#draft-bank');
 
   const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const base64 = (value) => {
@@ -141,6 +142,38 @@
     slug.value = title.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
   });
   slug.addEventListener('input', () => { slugEdited = true; slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/--+/g, '-'); });
+  if (draftBank) {
+    fetch('/admin/blog-drafts.json').then((response) => {
+      if (!response.ok) throw new Error('Draft bank unavailable');
+      return response.json();
+    }).then((drafts) => {
+      drafts.forEach((draft, index) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = `${String(index + 1).padStart(3, '0')} · ${draft.title}`;
+        draftBank.append(option);
+      });
+    }).catch(() => { draftBank.options[0].textContent = 'Draft bank could not be loaded'; });
+    draftBank.addEventListener('change', async () => {
+      if (!draftBank.value) return;
+      try {
+        const response = await fetch('/admin/blog-drafts.json');
+        const drafts = await response.json();
+        const draft = drafts[Number(draftBank.value)];
+        title.value = draft.title;
+        title.dispatchEvent(new Event('input', {bubbles:true}));
+        slug.value = draft.slug;
+        slugEdited = true;
+        form.elements.description.value = draft.description;
+        form.elements.category.value = draft.category;
+        form.elements.author.value = draft.author;
+        content.value = draft.body;
+        form.elements.reviewed.checked = false;
+        status.textContent = 'Draft loaded. Review and personalize it; clinician approval is required before publication.';
+        title.focus();
+      } catch { status.textContent = 'Could not load this draft. Please reload and try again.'; }
+    });
+  }
   document.querySelector('[data-preview]').addEventListener('click', () => {
     try { previewArticle(readForm()); status.textContent = ''; }
     catch (error) { status.textContent = error.message; }
