@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#173e36">
+  <title>Blog editor | Dr. BRC Premier Hospital</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <a class="admin-back" href="/blog/">← Back to the health journal</a>
+    <header class="admin-heading">
+      <p class="eyebrow">Dr. BRC Premier Hospital · Gurugram</p>
+      <h1>Write a journal article</h1>
+      <p class="lead">Draft, preview and publish a new article to the hospital website.</p>
+    </header>
+
+    <div class="admin-grid">
+      <form class="admin-form" data-editor-form>
+        <section class="admin-panel">
+          <h2>Article details</h2>
+          <label for="post-title">Article title</label>
+          <input id="post-title" name="title" required maxlength="100" placeholder="A clear, useful title">
+          <label for="post-slug">Page address</label>
+          <div class="slug-row"><span>drbrcpremier.com/blog/</span><input id="post-slug" name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="80" placeholder="article-title"></div>
+          <label for="post-description">Search description</label>
+          <textarea id="post-description" name="description" required maxlength="160" rows="2" placeholder="Briefly describe what readers will learn (160 characters max)."></textarea>
+          <div class="admin-fields">
+            <div><label for="post-category">Category</label><select id="post-category" name="category"><option>Patient guide</option><option>Therapy guide</option></select></div>
+            <div><label for="post-author">Author</label><input id="post-author" name="author" required maxlength="80" value="Dr. BRC Premier Hospital"></div>
+          </div>
+          <label for="post-image">Article image path (optional)</label>
+          <input id="post-image" name="image" placeholder="/assets/images/hospital-front-facade.jpg">
+          <label for="post-alt">Image description (if using an image)</label>
+          <input id="post-alt" name="alt" maxlength="160" placeholder="Describe what the image shows">
+          <label for="post-content">Article text</label>
+          <textarea id="post-content" name="content" required rows="18" placeholder="Write in plain text. Use a blank line between paragraphs.\n\nFor a section heading, start a line with ##.\nFor a list, start each item with -."></textarea>
+          <p class="admin-hint">Write original, useful guidance. Medical articles need review by a qualified clinician before publishing. Avoid patient details and unsupported treatment claims.</p>
+          <label class="admin-review"><input type="checkbox" name="reviewed" required> I confirm this article is accurate, contains no patient-identifying details, and any clinical content has been reviewed by a qualified clinician.</label>
+          <div class="admin-actions"><button class="button" type="button" data-preview>Preview article</button><button class="button button--pine" type="submit">Publish to website</button></div>
+          <p class="admin-status" data-status role="status" aria-live="polite"></p>
+        </section>
+      </form>
+
+      <aside class="admin-sidebar">
+        <section class="admin-panel admin-connection">
+          <h2>Publishing connection</h2>
+          <p>Publishing writes the article page, journal listing and sitemap to the selected GitHub Pages branch.</p>
+          <label for="repo">GitHub repository</label>
+          <input id="repo" autocomplete="off" placeholder="account/repository" required>
+          <label for="branch">Publishing branch</label>
+          <input id="branch" autocomplete="off" value="main" required>
+          <label for="token">Fine-grained access token</label>
+          <input id="token" type="password" autocomplete="new-password" required placeholder="Paste token for this session">
+          <p class="admin-hint">Use a fine-grained token limited to this repository with Contents read/write access. The token stays in this tab and is cleared when you leave.</p>
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a GitHub token ↗</a>
+          <p class="admin-hint">This editor needs permission to write to the site repository. Anyone with a token that has write access can publish changes, so keep it private.</p>
+        </section>
+        <section class="admin-panel admin-checklist">
+          <h2>Before publishing</h2>
+          <ul>
+            <li>Confirm the article is accurate and original.</li>
+            <li>Have clinical statements reviewed by the care team.</li>
+            <li>Check the search title, description and page address.</li>
+            <li>Use a hospital-owned image with meaningful alt text.</li>
+          </ul>
+          <p><a href="/privacy/">Privacy information</a></p>
+        </section>
+      </aside>
+    </div>
+    <dialog class="admin-preview" data-preview-dialog aria-labelledby="preview-title">
+      <div class="preview-top"><strong id="preview-title">Article preview</strong><button type="button" data-preview-close aria-label="Close preview">Close</button></div>
+      <iframe title="Preview of the article page" data-preview-frame></iframe>
+    </dialog>
+  </main>
+  <script src="/admin/blog-editor.js" defer></script>
+</body>
+</html>
