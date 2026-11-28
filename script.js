@@ -1,62 +1,52 @@
 (() => {
-  const toggle = document.querySelector('[data-menu-toggle]');
-  const nav = document.querySelector('[data-primary-nav]');
-
+  const menuButton = document.querySelector('[data-menu-toggle]');
+  const navigation = document.querySelector('[data-navigation]');
   const closeMenu = () => {
-    if (!toggle || !nav) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
+    if (!menuButton || !navigation) return;
+    navigation.classList.remove('is-open');
+    menuButton.setAttribute('aria-expanded', 'false');
   };
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      nav.classList.toggle('is-open', open);
+  if (menuButton && navigation) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      navigation.classList.toggle('is-open', isOpen);
     });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeMenu();
-    });
+    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
     document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
     });
   }
-
-  const widget = document.querySelector('[data-whatsapp-widget]');
-  const widgetToggle = document.querySelector('[data-whatsapp-toggle]');
-  const widgetPanel = document.querySelector('[data-whatsapp-panel]');
-  const widgetClose = document.querySelector('[data-whatsapp-close]');
-  const setWidgetOpen = (open) => {
-    if (!widgetToggle || !widgetPanel) return;
-    widgetPanel.hidden = !open;
-    widgetToggle.setAttribute('aria-expanded', String(open));
-  };
-
-  if (widget && widgetToggle && widgetPanel) {
-    widgetToggle.addEventListener('click', () => {
-      setWidgetOpen(widgetToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    widgetClose?.addEventListener('click', () => setWidgetOpen(false));
-    document.addEventListener('click', (event) => {
-      if (!widget.contains(event.target)) setWidgetOpen(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setWidgetOpen(false);
-    });
-  }
-
-  document.querySelectorAll('.slider-wrap').forEach((slider) => {
-    const track = slider.querySelector('[data-slider]');
-    const previous = slider.querySelector('[data-slide="prev"]');
-    const next = slider.querySelector('[data-slide="next"]');
-    if (!track || !previous || !next) return;
-    previous.addEventListener('click', () => track.scrollBy({ left: -Math.max(220, track.clientWidth * 0.72), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: Math.max(220, track.clientWidth * 0.72), behavior: 'smooth' }));
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('[data-track]');
+    if (!track) return;
+    carousel.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({left: -Math.max(240, track.clientWidth * .78), behavior: 'smooth'}));
+    carousel.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({left: Math.max(240, track.clientWidth * .78), behavior: 'smooth'}));
   });
-
+  const search = document.querySelector('[data-blog-search]');
+  const filterButtons = [...document.querySelectorAll('[data-filter]')];
+  const blogCards = [...document.querySelectorAll('[data-blog-card]')];
+  const empty = document.querySelector('[data-blog-empty]');
+  let activeCategory = 'all';
+  const updateBlogCards = () => {
+    if (!search) return;
+    const query = search.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    blogCards.forEach((card) => {
+      const matchesText = card.textContent.toLocaleLowerCase().includes(query);
+      const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+      card.hidden = !(matchesText && matchesCategory);
+      if (!card.hidden) visible += 1;
+    });
+    if (empty) empty.hidden = visible > 0;
+  };
+  search?.addEventListener('input', updateBlogCards);
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    activeCategory = button.dataset.filter || 'all';
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    updateBlogCards();
+  }));
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

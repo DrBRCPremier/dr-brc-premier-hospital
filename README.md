@@ -1,38 +1,22 @@
 # Dr. BRC Premier Hospital website
 
-A responsive static website for Dr. BRC Premier Hospital in Gurugram. It uses HTML, CSS and a small JavaScript file, so it does not need a theme, CMS plugin or application server.
+This is a static, responsive site prepared for GitHub Pages. Upload the **contents of this folder** to the repository publishing root so index.html is at repository root. Do not upload this folder as a nested folder.
 
-## Publish with GitHub Pages
+## Add a weekly blog post
 
-1. Extract the ZIP.
-2. Upload the extracted **contents** to the root of the GitHub repository connected to `drbrcpremier.com`, replacing the previous website files.
-3. Keep `index.html`, `404.html`, `styles.css`, `script.js`, `robots.txt`, `sitemap.xml`, `site.webmanifest` and the site folders at the repository root.
-4. Keep GitHub Pages set to publish from the branch and root folder used by the current site.
+1. Open content/blog-posts.json.
+2. Add one object using the structure of an existing article: slug, title, description, category, minutes, date, intro and sections.
+3. Add its Hindi version in the hiPostContent object in build-site.mjs.
+4. Run node build-site.mjs from the repository root after extracting the ZIP.
+5. Commit and push the regenerated files from this folder to the GitHub Pages publishing branch.
 
-## Contact features
+The build creates English and Hindi article pages, blog archive cards and sitemap URLs. Keep each article original and have health claims checked by a qualified professional before publishing.
 
-- Call links use `+91 98102 85906`.
-- WhatsApp buttons open a prefilled enquiry to `+91 98102 85906`.
-- The desktop WhatsApp widget opens on click; mobile visitors get a fixed Call and WhatsApp bar.
-- A lazy-loaded Google Maps embed uses the Sector 42 address. The directions link opens the Google Maps listing supplied by the hospital.
-- Instagram links to `@drbrcpremierhospital.gurugram`.
+## Contact and map
 
-## Website sections
+Call: +91 98102 85906
+WhatsApp: https://wa.me/919810285906
+Location: 792P, Sector 42 Main Road, Gurugram, Haryana 122002
+Instagram: https://www.instagram.com/drbrcpremierhospital.gurugram/
 
-- English homepage: `index.html`
-- Hindi homepage: `hi/index.html`
-- Health concerns: `conditions/` and `hi/conditions/`
-- Therapy overview placeholders: `therapies/` and `hi/therapies/`
-- Dr. BRC and Chairperson profiles: `about/`, `leadership/`, `hi/about/` and `hi/chairperson/`
-- Blog: `blog/` and `hi/blog/`
-- Responsive design: `styles.css`
-- Mobile navigation, WhatsApp widget and footer year: `script.js`
-- Page generator, sitemap and robots file: `build-site.mjs`
-
-Therapy photo and information areas are placeholders for the hospital's confirmed details. The site uses the supplied Dr. BRC and Mr. Kamal Batra portraits. Add real hospital and therapy photographs when available.
-
-## SEO
-
-The site includes page-specific titles and descriptions, canonical URLs, English/Hindi language alternates, internal links, MedicalClinic structured data, `robots.txt` and `sitemap.xml`. After publishing, submit the sitemap in Google Search Console and keep the website's address and phone consistent with the Google Business Profile. Search ranking is not guaranteed by on-site changes alone; add original, clinically reviewed information as it becomes available.
-
-The “Delhi NCR’s 1st Dr. BRC Hospital” statement is included at the hospital’s request. The clinical team should review health-related copy before publication. Website information does not replace medical advice.
+The site links to WhatsApp and phone directly. It does not store appointment form submissions.
