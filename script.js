@@ -50,3 +50,5 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link)return;const href=link.getAttribute('href')||'';if(href.startsWith('tel:'))window.gtag?.('event','phone_click',{event_category:'engagement'});if(href.includes('wa.me'))window.gtag?.('event','whatsapp_click',{event_category:'engagement'});});
