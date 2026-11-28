@@ -20,3 +20,12 @@ Location: 792P, Sector 42 Main Road, Gurugram, Haryana 122002
 Instagram: https://www.instagram.com/drbrcpremierhospital.gurugram/
 
 The site links to WhatsApp and phone directly. It does not store appointment form submissions.
+
+## Important: preserve the GitHub Pages custom domain
+
+- Keep the root-level file named `CNAME` beside `index.html`.
+- Its only content must be `drbrcpremier.com`.
+- **Do not omit or delete `CNAME` when uploading a replacement ZIP.**
+- In Settings → Pages, retain the custom domain `drbrcpremier.com` and the correct publishing source.
+
+Uploading a ZIP that replaces the whole repository without `CNAME` removes the custom-domain association and can cause the custom domain to show GitHub Pages' 404 page.
