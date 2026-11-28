@@ -10,34 +10,3 @@
 
 .button:focus-visible,.nav a:focus-visible,.footer a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b88634;outline-offset:3px}.button:active,.blog-filters button:active,.carousel-button:active{transform:translateY(1px)}button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}.contact-grid form button{justify-self:start}
 
-/* Editorial care-first redesign */
-:root{--pine:#512c35;--pine-deep:#382027;--leaf:#9a5b46;--leaf-light:#f3e9e5;--gold:#cc9258;--ink:#211b1c;--body:#5f5655;--muted:#817675;--paper:#fffdf9;--soft:#f8f2ec;--soft-green:#f3e9e5;--line:#e6d9d1;--wrap:1280px}
-body{background:var(--paper)}
-.announcement{background:#382027}
-.header{background:rgba(255,253,249,.97);border-bottom-color:#e8ddd5}
-.brand__logo{border-radius:50%;border-color:#e6d9d1}
-.nav .nav-call{border-radius:2px}.nav .nav-wa{border-radius:2px;background:#9a5b46}
-.hero-clinic{background:#f3e9e5;color:var(--ink)}
-.hero-clinic__grid{grid-template-columns:.92fr 1.08fr;gap:clamp(38px,6vw,92px);padding:clamp(54px,7vw,96px) 0 52px}
-.hero-clinic__copy .eyebrow{color:#9a5b46}
-.hero-clinic h1{color:#382027;font-size:clamp(2.8rem,5.5vw,5.5rem);letter-spacing:-.075em}
-.hero-clinic h1 em{color:#9a5b46}
-.hero-clinic__lead{color:#5f5655;font-size:1.04rem}
-.hero-clinic__copy .button{border:0;border-radius:2px;background:#9a5b46;color:#fff}
-.hero-clinic__copy .button--pine{border:1px solid #9a5b46;background:transparent;color:#512c35}
-.hero-clinic__open,.hero-clinic__open strong{color:#512c35}
-.hero-clinic__tour{border:0;border-radius:2px;background:#382027;box-shadow:0 24px 56px rgba(56,32,39,.17)}
-.hero-clinic__tour video{background:#211b1c}
-.service-ribbon{border-color:#dfcec5;color:#512c35}
-.service-ribbon span,.service-ribbon a{border-color:#dfcec5}
-.section--topics{background:#fffdf9}
-.section--topics .section__heading h2{max-width:630px}
-.topic{border-radius:3px;border-color:#e6d9d1;background:#fffdf9}
-.topic:hover{border-color:#9a5b46;box-shadow:0 14px 38px rgba(81,44,53,.09)}
-.topic__number{color:#9a5b46}
-.topic b,.section-link{color:#9a5b46}
-.button,.button--light,.button--pine{border-radius:2px}
-.journal-card,.person,.facility-info,.facility-photo,.appointment-strip{border-radius:3px}
-.appointment-strip{background:#512c35}
-.footer{background:#382027}
-@media(max-width:680px){.hero-clinic__grid{grid-template-columns:1fr;padding:34px 0 27px}.hero-clinic h1{font-size:clamp(2.5rem,10vw,3.6rem)}}
