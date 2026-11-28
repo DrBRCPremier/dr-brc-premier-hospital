@@ -412,3 +412,24 @@ h1,h2,h3,.brand__name,.home-hero__caption strong { font-family: Georgia,"Times N
 .mobile-contact .btn { border-radius:999px; }
 @media(max-width:960px) { .home-hero__grid { grid-template-columns:1fr 1fr; gap:24px; } .hospital-tour { height:340px; } }
 @media(max-width:680px) { .home-hero__grid { grid-template-columns:1fr; } .home-hero__portrait { min-height:245px; height:245px; border-radius:22px; } .hospital-tour { height:245px; min-height:245px; } .home-concerns { margin-top:17px; padding:13px 10px; } .condition-tag { min-height:36px; } .slider-wrap { grid-template-columns:30px minmax(0,1fr) 30px; gap:5px; } .slider-arrow { width:29px; height:29px; } }
+.hospital-tour { width:100%; height:auto; min-height:0; aspect-ratio:16/9; object-fit:contain; background:#1d211c; }
+.home-hero__hospital { height:auto; min-height:0; aspect-ratio:16/9; background:#1d211c; }
+.home-hero__hospital::after { display:none; }
+.condition-article h2 { margin-top:32px; }
+.condition-article h2:first-child { margin-top:0; }
+.library-topic { border-bottom:1px solid var(--line); padding:18px 0; }
+.library-topic p { margin-bottom:0; color:var(--body); }
+.therapy-cards .article-card { min-height:220px; }
+.footer__disclaimer { max-width:100%; }
+@media(max-width:680px) {
+  .home-hero { padding-top:24px; }
+  .home-hero__hospital { height:auto; min-height:0; aspect-ratio:16/9; }
+  .hospital-tour { height:auto; min-height:0; aspect-ratio:16/9; }
+  .home-hero h1 { font-size:clamp(2.2rem,10vw,3rem); }
+  .section { padding-block:42px; }
+  .detail-layout { gap:22px; }
+  .condition-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .condition-card { min-height:65px; border-radius:15px; }
+  .card-grid { grid-template-columns:1fr; gap:12px; }
+  .therapy-cards .article-card { min-height:0; }
+}
