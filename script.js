@@ -1,4 +1,7 @@
 (() => {
+  const directionsUrl = 'https://share.google/YPhUj65R23aLmPzup';
+  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => { link.href = directionsUrl; link.removeAttribute('target'); link.textContent = 'Directions'; });
+  document.querySelectorAll('[data-whatsapp-widget], .whatsapp-widget, .whatsapp-float').forEach((item) => item.remove());
   const menuButton = document.querySelector('[data-menu-toggle]');
   const navigation = document.querySelector('[data-navigation]');
   const closeMenu = () => {
@@ -51,4 +54,4 @@
   if (year) year.textContent = String(new Date().getFullYear());
 })();
 
-document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link)return;const href=link.getAttribute('href')||'';if(href.startsWith('tel:'))window.gtag?.('event','phone_click',{event_category:'engagement'});if(href.includes('wa.me'))window.gtag?.('event','whatsapp_click',{event_category:'engagement'});});
+document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link)return;const href=link.getAttribute('href')||'';if(href.startsWith('tel:'))window.gtag?.('event','phone_click',{event_category:'engagement'});if(href.includes('share.google'))window.gtag?.('event','directions_click',{event_category:'engagement'});});
