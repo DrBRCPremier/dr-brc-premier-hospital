@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/assets/images/drbrc-hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="stylesheet" href="/styles.css?v=7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. BRC Premier Hospital">
 <meta property="og:title" content="Dr. BRC Hospital in Gurugram | Premier Hospital">
@@ -35,8 +35,10 @@
 <nav class="nr-navigation" id="nr-navigation" data-navigation aria-label="Main navigation"><a href="#services">Services</a><a href="#therapies">Therapies</a><a href="#health-topics">Health topics</a><a href="#people">Our people</a><a href="/blog/">Journal</a><div class="nr-nav-actions"><a class="nr-nav-call" href="tel:+919810285906">Call</a><a class="nr-nav-directions" href="https://share.google/YPhUj65R23aLmPzup" target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a></div></nav>
 </div></header>
 <main id="main">
-<section class="nr-hero" id="home">
-<img class="nr-hero__image" src="/assets/images/drbrc-hero.jpg" alt="Dr. Biswaroop Roy Chowdhury, founder of Dr. BRC Premier Hospital, in a modern hospital setting" width="1600" height="901" fetchpriority="high">
+<section class="nr-hero nr-hero--slider" id="home" data-carousel data-full-slide aria-label="Dr. BRC Premier Hospital highlights">
+<div class="nr-hero__track" data-track id="home-highlights">
+<article class="nr-hero__slide nr-hero__slide--founder" data-slide aria-roledescription="slide" aria-label="1 of 3: Dr. BRC Hospital in Gurugram">
+<img class="nr-hero__image" src="/assets/images/drbrc-hero.jpg" alt="Dr. Biswaroop Roy Chowdhury, founder of Dr. BRC Premier Hospital" width="1672" height="941" fetchpriority="high">
 <div class="nr-hero__wash"></div>
 <div class="nr-wrap nr-hero__inner"><div class="nr-hero__copy">
 <p class="nr-kicker"><span></span> DR. BRC PREMIER HOSPITAL · GURUGRAM</p>
@@ -45,6 +47,40 @@
 <div class="nr-actions"><a class="nr-button nr-button--dark" href="tel:+919810285906">Call the hospital <span aria-hidden="true">↗</span></a><a class="nr-button nr-button--line" href="https://share.google/YPhUj65R23aLmPzup" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div>
 <p class="nr-hero__note">1st &amp; Only Dr. BRC Hospital <span>·</span> OPD · IPD · Day Care</p>
 </div></div>
+</article>
+<article class="nr-hero__slide nr-hero__slide--hospital" data-slide aria-roledescription="slide" aria-label="2 of 3: Dr. BRC Premier Hospital">
+<img class="nr-hero__image" src="/assets/images/home-hospital.jpg" alt="Dr. BRC Premier Hospital building in Sector 42, Gurugram" width="1600" height="1067" loading="lazy">
+<div class="nr-hero__wash"></div>
+<div class="nr-wrap nr-hero__inner"><div class="nr-hero__copy">
+<p class="nr-kicker"><span></span> VISIT US · SECTOR 42</p>
+<h2>Our hospital<br><em>in Gurugram.</em></h2>
+<p class="nr-hero__lead">Find Dr. BRC Premier Hospital at 792P, Sector 42 Main Road, Gurugram. Call ahead to ask about services and visit arrangements.</p>
+<div class="nr-actions"><a class="nr-button nr-button--dark" href="tel:+919810285906">Call the hospital <span aria-hidden="true">↗</span></a><a class="nr-button nr-button--line" href="https://share.google/YPhUj65R23aLmPzup" target="_blank" rel="noopener noreferrer">View directions <span aria-hidden="true">↗</span></a></div>
+<p class="nr-hero__note">792P, Sector 42 Main Road · Gurugram, Haryana 122002</p>
+</div></div>
+</article>
+<article class="nr-hero__slide nr-hero__slide--team" data-slide aria-roledescription="slide" aria-label="3 of 3: Dr. BRC hospital team">
+<img class="nr-hero__image" src="/assets/images/home-team.jpg" alt="The Dr. BRC Premier Hospital team outside the Gurugram hospital" width="1600" height="1067" loading="lazy">
+<div class="nr-hero__wash"></div>
+<div class="nr-wrap nr-hero__inner"><div class="nr-hero__copy">
+<p class="nr-kicker"><span></span> PEOPLE &amp; PLACE</p>
+<h2>A local team.<br><em>A place to visit.</em></h2>
+<p class="nr-hero__lead">Learn about Dr. BRC, hospital chairperson Kamal Batra and the team at our Sector 42 location.</p>
+<div class="nr-actions"><a class="nr-button nr-button--dark" href="/about/dr-biswaroop-roy-chowdhury/">Meet Dr. BRC <span aria-hidden="true">↗</span></a><a class="nr-button nr-button--line" href="tel:+919810285906">Call the hospital <span aria-hidden="true">↗</span></a></div>
+<p class="nr-hero__note">Dr. BRC Premier Hospital · Gurugram, Haryana</p>
+</div></div>
+</article>
+</div>
+<div class="nr-hero__controls" aria-label="Hero slide controls">
+<button class="nr-hero__arrow" type="button" data-prev aria-label="Previous slide" aria-controls="home-highlights">←</button>
+<div class="nr-hero__dots" role="group" aria-label="Choose a slide"><button type="button" data-slide-to="0" aria-label="Show Dr. BRC slide" aria-current="true"></button><button type="button" data-slide-to="1" aria-label="Show hospital slide"></button><button type="button" data-slide-to="2" aria-label="Show team slide"></button></div>
+<button class="nr-hero__arrow" type="button" data-next aria-label="Next slide" aria-controls="home-highlights">→</button>
+</div>
+<div class="nr-hero__preview" data-preview aria-label="Next slide preview">
+<img src="/assets/images/home-hospital.jpg" alt="" width="92" height="76" data-preview-image>
+<div><small data-preview-kicker>02 · NEXT</small><b data-preview-title>See the hospital</b><span data-preview-copy>Explore our Sector 42 location</span></div>
+<button type="button" data-next aria-label="Show hospital slide">↗</button>
+</div>
 <a class="nr-scroll" href="#services" aria-label="Scroll to hospital services"><span></span> SCROLL TO EXPLORE</a>
 </section>
 <section class="nr-section nr-services" id="services"><div class="nr-wrap">
@@ -62,10 +98,10 @@
 <section class="nr-section nr-therapies" id="therapies"><div class="nr-wrap">
 <div class="nr-section-head"><div><p class="nr-kicker">02 / EXPLORE SERVICES</p><h2>Therapies &amp; wellness<br><em>services.</em></h2></div><p>Browse a selection of therapies offered at our hospital. Speak with a qualified practitioner about what is currently available and whether a service may suit your circumstances.</p></div>
 <div class="nr-therapy-grid">
-<a class="nr-therapy" href="/therapies/panchakarma/"><img src="/assets/images/therapy-photo-01.jpg" alt="" loading="lazy"><span><small>01 · AYURVEDA</small><b>Panchakarma</b><i>↗</i></span></a>
-<a class="nr-therapy" href="/therapies/naturopathy/"><img src="/assets/images/therapy-photo-03.jpg" alt="" loading="lazy"><span><small>02 · WELLNESS</small><b>Naturopathy</b><i>↗</i></span></a>
-<a class="nr-therapy" href="/therapies/yoga/"><img src="/assets/images/therapy-photo-06.jpg" alt="" loading="lazy"><span><small>03 · MOVEMENT</small><b>Yoga</b><i>↗</i></span></a>
-<a class="nr-therapy" href="/therapies/hot-water-immersion/"><img src="/assets/images/therapy-photo-09.jpg" alt="" loading="lazy"><span><small>04 · WATER THERAPY</small><b>Hot Water Immersion</b><i>↗</i></span></a>
+<a class="nr-therapy" href="/therapies/panchakarma/"><img src="/assets/images/therapy-panchakarma.jpg" alt="Panchakarma therapy table at Dr. BRC Premier Hospital" loading="lazy"><span class="nr-therapy__logo" aria-hidden="true"><img src="/assets/images/dr-brc-logo-small.png" alt="" width="54" height="54" loading="lazy"></span><span><small>01 · AYURVEDA</small><b>Panchakarma</b><i>↗</i></span></a>
+<a class="nr-therapy" href="/therapies/naturopathy/"><img src="/assets/images/therapy-steam-room.jpg" alt="Therapy steam cabinet at Dr. BRC Premier Hospital" loading="lazy"><span class="nr-therapy__logo" aria-hidden="true"><img src="/assets/images/dr-brc-logo-small.png" alt="" width="54" height="54" loading="lazy"></span><span><small>02 · WELLNESS</small><b>Naturopathy</b><i>↗</i></span></a>
+<a class="nr-therapy" href="/therapies/yoga/"><img src="/assets/images/therapy-yoga.jpg" alt="Yoga practice in a calm indoor wellness space" loading="lazy"><span class="nr-therapy__logo" aria-hidden="true"><img src="/assets/images/dr-brc-logo-small.png" alt="" width="54" height="54" loading="lazy"></span><span><small>03 · MOVEMENT</small><b>Yoga</b><i>↗</i></span></a>
+<a class="nr-therapy" href="/therapies/hot-water-immersion/"><img src="/assets/images/therapy-water.jpg" alt="Water therapy tubs at Dr. BRC Premier Hospital" loading="lazy"><span class="nr-therapy__logo" aria-hidden="true"><img src="/assets/images/dr-brc-logo-small.png" alt="" width="54" height="54" loading="lazy"></span><span><small>04 · WATER THERAPY</small><b>Hot Water Immersion</b><i>↗</i></span></a>
 </div><div class="nr-section-end"><a class="nr-button nr-button--dark" href="/therapies/">Explore all therapies <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="nr-topics" id="health-topics"><div class="nr-wrap nr-topics__layout"><div><p class="nr-kicker">03 / FIND A TOPIC</p><h2>Health concerns,<br><em>explained with care.</em></h2><p>Read general information and prepare questions for a qualified healthcare professional.</p><a class="nr-text-link" href="/conditions/">Browse all health topics <span>↗</span></a></div>

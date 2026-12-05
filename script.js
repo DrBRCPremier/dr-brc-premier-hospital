@@ -24,8 +24,44 @@
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('[data-track]');
     if (!track) return;
-    carousel.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({left: -Math.max(240, track.clientWidth * .78), behavior: 'smooth'}));
-    carousel.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({left: Math.max(240, track.clientWidth * .78), behavior: 'smooth'}));
+    const slides = [...track.querySelectorAll('[data-slide]')];
+    const dots = [...carousel.querySelectorAll('[data-slide-to]')];
+    const fullSlide = carousel.hasAttribute('data-full-slide');
+    let active = 0;
+    const goTo = (index) => {
+      if (!slides.length) return;
+      active = (index + slides.length) % slides.length;
+      track.scrollTo({ left: active * track.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      updatePreview();
+    };
+    const updatePreview = () => {
+      if (!slides.length) return;
+      active = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      dots.forEach((dot, index) => {
+        if (index === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      const next = slides[(active + 1) % slides.length];
+      const previewImage = carousel.querySelector('[data-preview-image]');
+      const previewTitle = carousel.querySelector('[data-preview-title]');
+      const previewCopy = carousel.querySelector('[data-preview-copy]');
+      const previewKicker = carousel.querySelector('[data-preview-kicker]');
+      const image = next.querySelector('img');
+      if (image && previewImage) { previewImage.src = image.src; previewImage.alt = ''; }
+      if (previewTitle) previewTitle.textContent = next.querySelector('h1,h2')?.textContent.replace(/\s+/g, ' ').trim() || 'Explore the next slide';
+      if (previewCopy) previewCopy.textContent = next.querySelector('.nr-hero__lead')?.textContent || '';
+      if (previewKicker) previewKicker.textContent = String((active + 2) > slides.length ? 1 : active + 2).padStart(2, '0') + ' · NEXT';
+    };
+    const move = (direction) => {
+      if (fullSlide && slides.length) goTo(active + direction);
+      else track.scrollBy({ left: direction * Math.max(240, track.clientWidth * .78), behavior: 'smooth' });
+    };
+    carousel.querySelectorAll('[data-prev]').forEach((button) => button.addEventListener('click', () => move(-1)));
+    carousel.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => move(1)));
+    dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.slideTo) || 0)));
+    track.addEventListener('scroll', () => window.requestAnimationFrame(updatePreview), { passive: true });
+    window.addEventListener('resize', updatePreview);
+    updatePreview();
   });
   const search = document.querySelector('[data-blog-search]');
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
