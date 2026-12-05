@@ -2,6 +2,30 @@
   const directionsUrl = 'https://share.google/YPhUj65R23aLmPzup';
   document.querySelectorAll('a[href*="wa.me"]').forEach((link) => { link.href = directionsUrl; link.removeAttribute('target'); link.textContent = 'Directions'; });
   document.querySelectorAll('[data-whatsapp-widget], .whatsapp-widget, .whatsapp-float').forEach((item) => item.remove());
+  document.querySelectorAll('footer').forEach((footer) => {
+    const intro = footer.querySelector('.footer__intro');
+    if (intro && !intro.textContent.includes('1,00,000')) intro.textContent = '🥇 1st Dr BRC Hospital in Delhi NCR · Sector 42, Gurugram · Trusted by 1,00,000+ families. Chronic illness care · Detox · Lifestyle.';
+    if (footer.querySelector('a[href*="facebook.com/DrBRCPremierGurugram"]')) return;
+    const host = footer.querySelector('.nr-footer__contact') || footer.querySelector('.footer__top > div:last-child .footer__links') || footer.querySelector('.footer__top > div:last-child');
+    if (!host) return;
+    const group = document.createElement('div');
+    group.className = footer.classList.contains('nr-footer') ? 'nr-footer__socials' : 'footer__socials';
+    group.setAttribute('aria-label', 'Follow Dr. BRC Premier Hospital');
+    group.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px';
+    [
+      ['Instagram', 'https://www.instagram.com/drbrcpremierhospital.gurugram/'],
+      ['Facebook', 'https://www.facebook.com/DrBRCPremierGurugram/']
+    ].forEach(([label, href]) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label + ' ↗';
+      link.style.cssText = 'display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff;text-decoration:none;font-size:12px;font-weight:700';
+      group.append(link);
+    });
+    host.append(group);
+  });
   const menuButton = document.querySelector('[data-menu-toggle]');
   const navigation = document.querySelector('[data-navigation]');
   const closeMenu = () => {
