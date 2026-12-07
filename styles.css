@@ -446,3 +446,34 @@ body{font-family:var(--sans)}
   .motion-reveal{translate:0 12px}
   .motion-reveal.is-visible{translate:0 0}
 }
+
+ 
+/* Consistent line arrows, calmer type rhythm and a less templated homepage */
+.arrow-icon{display:inline-block;width:1em;height:1em;flex:0 0 auto;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.arrow-icon--up-right{width:.94em;height:.94em}
+.arrow-icon--left,.arrow-icon--right{width:1em;height:1em}
+:where(a,button):focus-visible{outline:3px solid #bd844e;outline-offset:3px}
+.btn,.button,.nr-button,.nr-nav-call,.nr-nav-directions{border-radius:6px}
+@media(prefers-reduced-motion:no-preference){
+ .nr-service,.nr-therapy,.nr-post,.nr-leader{transition:transform .28s cubic-bezier(.2,.65,.3,1),box-shadow .28s ease,border-color .28s ease}
+ .nr-service:hover,.nr-therapy:hover,.nr-post:hover,.nr-leader:hover{transform:translateY(-2px)}
+}
+.home-redesign .nr-hero__preview,.home-redesign .nr-scroll{display:none!important}
+.home-redesign .nr-kicker{letter-spacing:.105em}
+.home-redesign .nr-section{padding-block:88px}
+.home-redesign .nr-section-head{margin-bottom:34px}
+.home-redesign .nr-service-grid{gap:12px}
+.home-redesign .nr-service{display:block;min-height:0;padding:27px;border:1px solid #e1e5df;border-radius:8px;background:#fbfaf7}
+.home-redesign .nr-service__index{display:none}
+.home-redesign .nr-service small{font-size:10px;letter-spacing:.12em}
+.home-redesign .nr-service h3{margin:12px 0 9px;font-size:27px;letter-spacing:-.04em}
+.home-redesign .nr-service p{min-height:0;font-size:14px}
+.home-redesign .nr-service b{margin-top:22px}
+.home-redesign .nr-therapy{border-radius:10px}
+.home-redesign .nr-therapy>img{transition:transform .5s cubic-bezier(.2,.65,.3,1)}
+.home-redesign .nr-therapy__logo{border:1px solid #ffffffaa;border-radius:50%;background:#ffffffed;padding:3px;box-shadow:0 3px 14px #142e3026}
+.home-redesign .nr-post{border-radius:8px}
+.home-redesign .nr-post__number{display:none}
+.home-redesign .nr-footer__positioning{max-width:360px}
+@media(max-width:820px){.home-redesign .nr-section{padding-block:68px}.home-redesign .nr-service{padding:21px}}
+@media(max-width:720px){.home-redesign .nr-section{padding-block:56px}.home-redesign .nr-section-head{margin-bottom:23px}.home-redesign .nr-service{padding:19px;border-radius:8px}.home-redesign .nr-therapy{border-radius:9px}}
