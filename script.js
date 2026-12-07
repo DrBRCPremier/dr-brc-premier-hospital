@@ -100,6 +100,8 @@
         if (index === active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
+      const count = carousel.querySelector('[data-carousel-count]');
+      if (count) count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       const next = slides[(active + 1) % slides.length];
       const previewImage = carousel.querySelector('[data-preview-image]');
       const previewTitle = carousel.querySelector('[data-preview-title]');
