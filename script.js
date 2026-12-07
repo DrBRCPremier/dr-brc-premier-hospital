@@ -51,16 +51,51 @@
     const slides = [...track.querySelectorAll('[data-slide]')];
     const dots = [...carousel.querySelectorAll('[data-slide-to]')];
     const fullSlide = carousel.hasAttribute('data-full-slide');
+    const autoplayDelay = Number(carousel.dataset.autoplay) || 0;
+    const autoplayToggle = carousel.querySelector('[data-autoplay-toggle]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
-    const goTo = (index) => {
-      if (!slides.length) return;
-      active = (index + slides.length) % slides.length;
-      track.scrollTo({ left: active * track.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      updatePreview();
+    let autoplayTimer = 0;
+    let autoplayPaused = false;
+    let carouselInView = true;
+    const stopAutoplay = () => {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
     };
-    const updatePreview = () => {
+    const updateToggle = () => {
+      if (!autoplayToggle) return;
+      autoplayToggle.disabled = reducedMotion.matches;
+      if (reducedMotion.matches) {
+        autoplayToggle.setAttribute('aria-label', 'Automatic slide rotation is disabled because reduced motion is enabled');
+        autoplayToggle.title = 'Automatic slide rotation is disabled because reduced motion is enabled';
+        autoplayToggle.innerHTML = '<span aria-hidden="true">▶</span>';
+        return;
+      }
+      const label = autoplayPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation';
+      autoplayToggle.setAttribute('aria-label', label);
+      autoplayToggle.title = label;
+      autoplayToggle.innerHTML = autoplayPaused
+        ? '<span aria-hidden="true">▶</span>'
+        : '<span aria-hidden="true">Ⅱ</span>';
+    };
+    const isTemporarilyPaused = () => document.hidden
+      || !carouselInView
+      || reducedMotion.matches
+      || carousel.matches(':hover')
+      || carousel.contains(document.activeElement);
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      if (!autoplayDelay || slides.length < 2 || autoplayPaused || isTemporarilyPaused()) return;
+      autoplayTimer = window.setTimeout(() => {
+        goTo(active + 1);
+        scheduleAutoplay();
+      }, autoplayDelay);
+    };
+    const updatePreview = (targetIndex) => {
       if (!slides.length) return;
-      active = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      active = Number.isInteger(targetIndex)
+        ? ((targetIndex % slides.length) + slides.length) % slides.length
+        : Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
       dots.forEach((dot, index) => {
         if (index === active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
@@ -76,6 +111,16 @@
       if (previewCopy) previewCopy.textContent = next.querySelector('.nr-hero__lead')?.textContent || '';
       if (previewKicker) previewKicker.textContent = String((active + 2) > slides.length ? 1 : active + 2).padStart(2, '0') + ' · NEXT';
     };
+    const goTo = (index) => {
+      if (!slides.length) return;
+      active = ((index % slides.length) + slides.length) % slides.length;
+      track.scrollTo({
+        left: active * track.clientWidth,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+      updatePreview(active);
+      scheduleAutoplay();
+    };
     const move = (direction) => {
       if (fullSlide && slides.length) goTo(active + direction);
       else track.scrollBy({ left: direction * Math.max(240, track.clientWidth * .78), behavior: 'smooth' });
@@ -83,9 +128,39 @@
     carousel.querySelectorAll('[data-prev]').forEach((button) => button.addEventListener('click', () => move(-1)));
     carousel.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => move(1)));
     dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.slideTo) || 0)));
-    track.addEventListener('scroll', () => window.requestAnimationFrame(updatePreview), { passive: true });
-    window.addEventListener('resize', updatePreview);
+    autoplayToggle?.addEventListener('click', () => {
+      autoplayPaused = !autoplayPaused;
+      updateToggle();
+      scheduleAutoplay();
+    });
+    track.addEventListener('scroll', () => window.requestAnimationFrame(() => {
+      updatePreview();
+      scheduleAutoplay();
+    }), { passive: true });
+    window.addEventListener('resize', () => {
+      track.scrollTo({ left: active * track.clientWidth, behavior: 'auto' });
+      updatePreview(active);
+      scheduleAutoplay();
+    });
+    carousel.addEventListener('pointerenter', stopAutoplay);
+    carousel.addEventListener('pointerleave', scheduleAutoplay);
+    carousel.addEventListener('focusin', stopAutoplay);
+    carousel.addEventListener('focusout', () => window.setTimeout(scheduleAutoplay, 0));
+    document.addEventListener('visibilitychange', scheduleAutoplay);
+    reducedMotion.addEventListener?.('change', () => {
+      updateToggle();
+      scheduleAutoplay();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        carouselInView = entry.isIntersecting;
+        scheduleAutoplay();
+      });
+      observer.observe(carousel);
+    }
     updatePreview();
+    updateToggle();
+    scheduleAutoplay();
   });
   const search = document.querySelector('[data-blog-search]');
   const filterButtons = [...document.querySelectorAll('[data-filter]')];

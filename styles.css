@@ -407,3 +407,16 @@ body{font-family:var(--sans)}
   .home-redesign .nr-hero__track{scroll-behavior:auto}
   .home-redesign .nr-hero__slide>.nr-hero__image,.home-redesign .nr-therapy>img{transition:none}
 }
+
+/* Hero carousel: keep the founder's face in frame and expose clear playback controls */
+@media (min-width:721px){
+  .home-redesign .nr-hero__slide--founder>.nr-hero__image{object-position:right top}
+}
+.home-redesign .nr-hero__autoplay{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(25,46,52,.34);border-radius:50%;background:rgba(255,255,255,.92);color:var(--nr-ink);font-size:16px;font-weight:800;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.home-redesign .nr-hero__autoplay:hover{background:#fff;transform:translateY(-2px)}
+.home-redesign .nr-hero__autoplay:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.home-redesign .nr-hero__autoplay:focus-visible{outline:3px solid #b88634;outline-offset:3px}
+@media(max-width:720px){
+  .home-redesign .nr-hero__slide>.nr-hero__image{width:100%;height:auto;max-height:58svh;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeeae1}
+  .home-redesign .nr-hero__autoplay{width:40px;height:40px}
+}
