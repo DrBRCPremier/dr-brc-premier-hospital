@@ -420,3 +420,29 @@ body{font-family:var(--sans)}
   .home-redesign .nr-hero__slide>.nr-hero__image{width:100%;height:auto;max-height:58svh;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeeae1}
   .home-redesign .nr-hero__autoplay{width:40px;height:40px}
 }
+
+/* Quiet motion polish for scroll reveals and everyday interactions */
+@media (prefers-reduced-motion: no-preference){
+  .motion-reveal{
+    opacity:0;
+    translate:0 18px;
+    transition:opacity .62s cubic-bezier(.2,.65,.3,1) var(--motion-delay,0ms),translate .62s cubic-bezier(.2,.65,.3,1) var(--motion-delay,0ms);
+  }
+  .motion-reveal.is-visible{opacity:1;translate:0 0}
+  .motion-reveal.is-visible:hover{transition-delay:0ms}
+  .button,.nr-button,.nr-nav-call,.nr-nav-directions,.nr-hero__arrow,.nr-hero__autoplay{
+    transition:transform .24s cubic-bezier(.2,.65,.3,1),box-shadow .24s ease,background-color .24s ease,border-color .24s ease,color .24s ease;
+  }
+  .service-card,.topic,.journal-card,.reference-card,.nr-service,.nr-post,.nr-leader{
+    transition:transform .34s cubic-bezier(.2,.65,.3,1),box-shadow .34s ease,border-color .34s ease;
+  }
+  .footer__links a,.nr-footer a,.nav a,.nr-navigation a{
+    transition:color .2s ease,opacity .2s ease;
+  }
+  .nr-hero__preview{transition:transform .3s cubic-bezier(.2,.65,.3,1),box-shadow .3s ease}
+  .nr-hero__preview:hover{transform:translateY(-3px)}
+}
+@media (max-width:720px) and (prefers-reduced-motion: no-preference){
+  .motion-reveal{translate:0 12px}
+  .motion-reveal.is-visible{translate:0 0}
+}

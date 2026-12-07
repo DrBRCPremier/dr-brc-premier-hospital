@@ -162,6 +162,31 @@
     updateToggle();
     scheduleAutoplay();
   });
+
+  const revealSelector = [
+    '.nr-section-head', '.nr-service', '.nr-leader', '.nr-therapy', '.nr-post',
+    '.nr-faq__list details', '.nr-visit__details', '.nr-footer__top > *',
+    '.page-hero > .wrap', '.service-card', '.topic', '.therapy-item', '.person',
+    '.journal-card', '.leadership-card', '.info-card', '.callout', '.facility-photo',
+    '.facility-info'
+  ].join(',');
+  const revealItems = [...document.querySelectorAll(revealSelector)];
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!motionPreference.matches && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealItems.forEach((item) => {
+      const index = item.parentElement ? [...item.parentElement.children].indexOf(item) : 0;
+      item.style.setProperty('--motion-delay', Math.min(Math.max(index, 0), 4) * 65 + 'ms');
+      item.classList.add('motion-reveal');
+      revealObserver.observe(item);
+    });
+  }
   const search = document.querySelector('[data-blog-search]');
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const blogCards = [...document.querySelectorAll('[data-blog-card]')];
