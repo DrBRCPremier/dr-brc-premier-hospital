@@ -721,3 +721,12 @@ body{font-family:var(--sans)}
 @media(prefers-reduced-motion:reduce){
  .home-redesign .nr-hospital-carousel__track{scroll-behavior:auto}
 }
+
+
+/* Keep the full hospital navigation legible on standard laptop widths */
+@media (min-width:1061px) and (max-width:1320px){
+ .home-redesign .nr-header__inner{gap:12px}
+ .home-redesign .nr-navigation{gap:clamp(10px,1.2vw,16px);font-size:11px}
+ .home-redesign .nr-nav-actions{gap:6px;margin-left:0}
+ .home-redesign .nr-nav-call,.home-redesign .nr-nav-directions{gap:7px;padding:11px;white-space:nowrap}
+}
